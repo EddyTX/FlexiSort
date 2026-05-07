@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Arm Control</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; text-align: center; background-color: #282c34; color: #abb2bf; }
+        h1 { color: #61afef; }
+        .button-container { margin-top: 30px; }
+        .script-group {
+            margin: 20px auto;
+            padding: 15px;
+            border: 1px solid #3e4451;
+            border-radius: 8px;
+            background-color: #3e4451;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .script-group h2 { margin: 0; font-size: 1.5em; color: #98c379; }
+        .script-group .status {
+            font-size: 1.1em;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .status.running { background-color: #2a6a3b; color: #98c379; }
+        .status.stopped { background-color: #6a2a2a; color: #e06c75; }
+
+        button {
+            padding: 12px 25px;
+            margin: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.1s;
+            color: white;
+        }
+        .toggle-button { background-color: #56b6c2; }
+        .toggle-button:hover { background-color: #4bb3be; transform: translateY(-1px); }
+        .stop-all-button { background-color: #e06c75; }
+        .stop-all-button:hover { background-color: #d15c6d; transform: translateY(-1px); }
+
+        .note {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #5c6370;
+        }
+    </style>
+</head>
+<body>
+    <h1>Control Braț Robotic</h1>
+
+    <div class="button-container">
+        <button class="stop-all-button" onclick="location.href='/stop_all'">Oprește Toate Comenzile</button>
+    </div>
+
+    <div class="script-group">
+        <h2>Sortare Automată</h2>
+        <span class="status {% if script_status.sortare_automata %}running{% else %}stopped{% endif %}">
+            {% if script_status.sortare_automata %}Rulează{% else %}Oprit{% endif %}
+        </span>
+        <button class="toggle-button" onclick="location.href='/toggle/sortare_automata'">Toggle</button>
+    </div>
+
+    <div class="script-group">
+        <h2>Sortare prin Gesturi</h2>
+        <span class="status {% if script_status.sortare_gesturi %}running{% else %}stopped{% endif %}">
+            {% if script_status.sortare_gesturi %}Rulează{% else %}Oprit{% endif %}
+        </span>
+        <button class="toggle-button" onclick="location.href='/toggle/sortare_gesturi'">Toggle</button>
+    </div>
+
+    <div class="script-group">
+        <h2>Sortare Vocală</h2>
+        <span class="status {% if script_status.sortare_vocala %}running{% else %}stopped{% endif %}">
+            {% if script_status.sortare_vocala %}Rulează{% else %}Oprit{% endif %}
+        </span>
+        <button class="toggle-button" onclick="location.href='/toggle/sortare_vocala'">Toggle</button>
+    </div>
+
+    <div class="note">
+        <p>Folosește butonul "Toggle" pentru a porni sau opri o comandă specifică.</p>
+        <p>Dacă o comandă se oprește singură după finalizare, statusul se va actualiza la următoarea reîmprospătare a paginii.</p>
+        <p>Folosește "Oprește Toate Comenzile" pentru a termina forțat orice script activ.</p>
+    </div>
+</body>
+</html>
